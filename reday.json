@@ -1,0 +1,34 @@
+{
+  "profil": {
+    "nama": "Biwa",
+    "panjang": 30,
+    "durasi": 7
+  },
+  "haid": [
+    "2026-12-09"
+  ],
+  "catatan": {
+    "2026-12-09": {
+      "mood": "😡",
+      "nyeri": 3,
+      "gejala": [
+        "Kram perut",
+        "Lelah",
+        "Jerawat",
+        "Mood swing",
+        "Nyeri otot"
+      ],
+      "air": 2
+    },
+    "2026-12-10": {
+      "mood": "😢",
+      "nyeri": 2,
+      "gejala": [
+        "Lelah",
+        "Jerawat",
+        "Mood swing"
+      ],
+      "air": 2
+    }
+  }
+}
