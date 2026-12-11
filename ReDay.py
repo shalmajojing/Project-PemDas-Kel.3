@@ -179,6 +179,35 @@ class ReDay(tk.Tk):
         else:
             self.beranda()
             self.after(400, self.popup_pengingat)
+                 
+ # ---------- pengaturan ----------
+    def atur(self):
+        f = self.bersih()
+        p = self.data["profil"]
+        self.teks(f, "⚙️ Pengaturan reDay", 16, PINK, True).pack(pady=(20, 8))
+        k = self.kartu(f, "NAMA PANGGILAN")
+        self.e_nama = tk.Entry(k, font=("Segoe UI Black", 12), width=30)
+        self.e_nama.insert(0, p["nama"])
+        self.e_nama.pack(anchor="w")
+        k = self.kartu(f, "HARI PERTAMA HAID TERAKHIR (YYYY-MM-DD)")
+        self.e_tgl = tk.Entry(k, font=("Segoe UI Black", 12), width=30)
+        if len(self.data["haid"]) > 0:
+            self.e_tgl.insert(0, self.data["haid"][-1])
+        self.e_tgl.pack(anchor="w")
+        k = self.kartu(f, "PANJANG SIKLUS & DURASI HAID (HARI)")
+        baris = tk.Frame(k, bg=KARTU)
+        baris.pack(anchor="w")
+        self.s_panjang = tk.Spinbox(baris, from_=21, to=45, width=5, font=("Segoe UI Black", 12))
+        self.s_panjang.delete(0, tk.END)
+        self.s_panjang.insert(0, p["panjang"])
+        self.s_panjang.pack(side="left", padx=(0, 12))
+        self.s_durasi = tk.Spinbox(baris, from_=2, to=10, width=5, font=("Segoe UI Black", 12))
+        self.s_durasi.delete(0, tk.END)
+        self.s_durasi.insert(0, p["durasi"])
+        self.s_durasi.pack(side="left")
+        self.tombol(f, "💾 Simpan", self.simpan_atur).pack(pady=6)
+        self.teks(f, "Data tersimpan lokal di reday.json, tidak dikirim ke mana pun 🔒",
+                  9, ABU, wraplength=380).pack()
 
     # ---------- util ----------
     def siklus(self):
@@ -587,35 +616,6 @@ class ReDay(tk.Tk):
         for t in saran:
             self.teks(k, t, 10, bg=KARTU, wraplength=360, justify="left").pack(anchor="w")
         self.teks(f, "reDay bukan alat diagnosis medis.", 8, ABU).pack(pady=3)
-
-    # ---------- pengaturan ----------
-    def atur(self):
-        f = self.bersih()
-        p = self.data["profil"]
-        self.teks(f, "⚙️ Pengaturan reDay", 16, PINK, True).pack(pady=(20, 8))
-        k = self.kartu(f, "NAMA PANGGILAN")
-        self.e_nama = tk.Entry(k, font=("Segoe UI Black", 12), width=30)
-        self.e_nama.insert(0, p["nama"])
-        self.e_nama.pack(anchor="w")
-        k = self.kartu(f, "HARI PERTAMA HAID TERAKHIR (YYYY-MM-DD)")
-        self.e_tgl = tk.Entry(k, font=("Segoe UI Black", 12), width=30)
-        if len(self.data["haid"]) > 0:
-            self.e_tgl.insert(0, self.data["haid"][-1])
-        self.e_tgl.pack(anchor="w")
-        k = self.kartu(f, "PANJANG SIKLUS & DURASI HAID (HARI)")
-        baris = tk.Frame(k, bg=KARTU)
-        baris.pack(anchor="w")
-        self.s_panjang = tk.Spinbox(baris, from_=21, to=45, width=5, font=("Segoe UI Black", 12))
-        self.s_panjang.delete(0, tk.END)
-        self.s_panjang.insert(0, p["panjang"])
-        self.s_panjang.pack(side="left", padx=(0, 12))
-        self.s_durasi = tk.Spinbox(baris, from_=2, to=10, width=5, font=("Segoe UI Black", 12))
-        self.s_durasi.delete(0, tk.END)
-        self.s_durasi.insert(0, p["durasi"])
-        self.s_durasi.pack(side="left")
-        self.tombol(f, "💾 Simpan", self.simpan_atur).pack(pady=6)
-        self.teks(f, "Data tersimpan lokal di reday.json, tidak dikirim ke mana pun 🔒",
-                  9, ABU, wraplength=380).pack()
 
     def simpan_atur(self):
         try:
